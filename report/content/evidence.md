@@ -14,7 +14,21 @@ weight: 5
 
 ## What the 52 tests showed
 
-(Your words: what do the three 52/52 results show, and what did each run prove?)
+The same test script, `run_tests.sh`, with 52 assertions, was run three times. It only talks to the API over HTTP, so these are black-box tests, and the same script can be pointed at different implementations and environments.
+
+- **Stage 1.** This is the baseline. Passing 52/52 shows the original implementation meets the behaviors the script checks.
+- **Stage 2 with `run.sh`.** This runs the Laravel implementation (with Sanctum) on my machine. The same script passing 52/52 shows the new implementation keeps the same visible behavior. It works like a regression test across the change.
+- **Stage 2 with Docker.** This is the same Laravel code run in a container built with `setup.sh`. Passing 52/52 shows the app behaves the same in a different environment, so setup no longer depends on my machine. This is the portability result.
+
+**What 52/52 on all three shows.** All three behave the same on the 52 things the script checks. The Stage 2 changes didn't break the existing behavior, and Docker and `run.sh` give equivalent results.
+
+**What it does not show.**
+
+- The API is correct beyond what the 52 assertions check. My 401 bug is the proof: an invalid token without the `Accept` header returned a 500 while every test still passed, because the helper always sent the header.
+- All three runs share the same blind spots, since the same script ran each time. A gap in the script is a gap in all three results.
+- It says nothing about security gaps the script doesn't check, or about performance.
+
+A matching score means the three agree on the tested cases. It doesn't mean the system is correct.
 
 ## The 401 bug the tests missed
 
