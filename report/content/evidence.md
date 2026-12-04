@@ -18,7 +18,13 @@ weight: 5
 
 ## The 401 bug the tests missed
 
-(Your words: what was the bug, how did you find it, why did the tests miss it, and what did you change?)
+**What I saw.** I sent a POST to `/api/tasks` with a bad token (`Authorization: Bearer badtoken`) and no `Accept` header, after removing the `redirectGuestsTo` line. I expected a 401 but got `500 Internal Server Error` with `{"success":false,"error":"Server error"}`. The Laravel log showed `RouteNotFoundException: Route [login] not defined`. With the line in place, the same request correctly returned 401 "Invalid token". A missing token on `POST /api/tasks` returned 401 either way, so only the invalid-token case was broken.
+
+**Why the tests missed it.** The test helper on line 31 of `run_tests.sh` always sends `Accept: application/json`. With that header, Laravel treats the caller as an API client and returns a correct 401, even without the fix. I confirmed this by removing the fix and repeating the request with the header. So all 52 tests only took the path that worked. The failing path, a request without the header, which is how plain `curl` or a browser might call the API, was never tested.
+
+**The fix.** When authentication fails on a request that doesn't ask for JSON, Laravel tries to redirect the user to a page named "login". This API has no login page, so Laravel crashed trying to build that URL, and the crash became a 500. The `redirectGuestsTo` line tells Laravel not to redirect guests anywhere, so an unauthenticated caller gets a 401 whether or not the header is sent.
+
+**What I would add.** I would send every protected request both with and without the `Accept` header and expect a 401 each time. My suite already has invalid-token tests (P3, U3 and D2), but they only run with the header, so I would run them both ways. I would also check the error message, not just the status code, and I would change the helper on line 31 so the header is optional instead of always added.
 
 ## HW3: TypeScript and JavaScript experiments
 
