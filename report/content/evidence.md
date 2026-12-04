@@ -50,4 +50,7 @@ The two experiments show the difference between a compile-time error and a run-t
 
 ## Limitations
 
-(Your words: two or three things this evidence does not prove.)
+- **The suite did not catch the 401 bug.** I reproduced it by hand with `curl`, and the suite couldn't have caught it, because its helper always sends the `Accept: application/json` header. A passing suite only shows the behaviors someone thought to test.
+- **Everything ran on one machine, with no load or performance testing.** All the runs were against `localhost`, so the 52/52 results say nothing about speed, many users at once, or other machines.
+- **The apps are small, so the lessons may not carry over.** Experiments on a small todo app are easy to trace, and in a large codebase one missing property or wrong id would be harder to find.
+- **All three runs used the same test script.** A gap in the script is a gap in all three results, so 52/52 on each doesn't mean the three are equivalent outside what the script checks.
