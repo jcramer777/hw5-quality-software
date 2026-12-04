@@ -42,7 +42,11 @@ A matching score means the three agree on the tested cases. It doesn't mean the 
 
 ## HW3: TypeScript and JavaScript experiments
 
-(Your words: what did you change on purpose, what error did TypeScript give at compile time, and when did plain JavaScript show its error?)
+In my first experiment I removed `completed: false` from a todo object, and `npm run build` failed with `TS2741` (a required property is missing) before the app ever ran. In my second experiment I renamed the input's id, and the page still loaded but the console showed `Element #todoInput is missing...` at `app.js:8`. That message is useful because it names the exact element and the line where the problem happened, so I didn't have to hunt through the code to find what broke. TypeScript could not catch this one at compile time because the id lives in `index.html`, which the compiler never sees, so the `getElement` helper I wrote checks it while the page runs.
+
+The two experiments show the difference between a compile-time error and a run-time error: the first stopped the mistake before anyone could run or ship the app, while the second only appeared once the page was running and the code reached that line. Catching a mistake earlier saves time because it's cheaper to fix before it reaches a user, and the error points at the cause right away.
+
+**Limitation.** Both experiments are simple structural mistakes (a missing property and a wrong id), so they don't show whether types or messages like these can catch wrong logic, such as a todo being marked complete when it shouldn't be.
 
 ## Limitations
 
