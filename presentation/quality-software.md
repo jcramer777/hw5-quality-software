@@ -133,6 +133,7 @@ Biggest effect: the test script. The same 52 assertions ran on all three version
 - Two-user test on my own machine: Alice creates a task, Bob sends `PUT` and `DELETE` with his own token
 - Both returned **HTTP 200**
 - `user_id` is saved on create but never compared on update or delete
+- A documented limitation: the Stage 1 contract has no per-owner rule
 - All 52 tests pass because none checks ownership
 - Lesson: knowing who is calling is not the same as limiting what they can do
 
