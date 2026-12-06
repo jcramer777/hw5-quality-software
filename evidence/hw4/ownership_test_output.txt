@@ -1,0 +1,10 @@
+Alice token: 5|LSjH...  Bob token: 6|AcoB...
+--- Alice creates a task ---
+{"success":true,"message":"Task created","data":{"id":5,"title":"Alice private task","done":false,"category_id":1,"user_id":6,"created_at":"2026-12-06T18:27:48.000000Z","updated_at":"2026-12-06T18:27:48.000000Z"}}
+task id: 5
+--- Bob updates Alice's task ---
+{"success":true,"message":"Task updated","data":{"id":5,"title":"Changed by Bob","done":true,"category_id":1,"user_id":6,"created_at":"2026-12-06T18:27:48.000000Z","updated_at":"2026-12-06T18:27:48.000000Z"}}
+HTTP 200
+--- Bob deletes Alice's task ---
+{"success":true,"message":"Task deleted","data":{"id":5,"title":"Changed by Bob","done":true,"category_id":1,"user_id":6,"created_at":"2026-12-06T18:27:48.000000Z","updated_at":"2026-12-06T18:27:48.000000Z"}}
+HTTP 200

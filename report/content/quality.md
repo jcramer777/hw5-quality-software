@@ -15,7 +15,7 @@ Correctness is about producing the right answer when things go as expected. Reli
 
 ## Security
 
-Authentication answers "who are you?" and authorization answers "what are you allowed to do?". Laravel Sanctum adds token-based authentication, so Stage 2 can tell who is calling. My tests send no token or a bad token when creating, updating and deleting a task (P2, P3, U2, U3, D1, D2) and expect a 401 each time.
+Authentication answers "who are you?" and authorization answers "what are you allowed to do?". Laravel Sanctum adds token-based authentication, so Stage 2 can tell who is calling. My tests send no token or a bad token when creating, updating and deleting a task (P2, P3, U2, U3, D1, D2) and expect a 401 each time. But authentication is not the same as authorization: in a two-user test, one logged-in user could update and delete a task that another user created (both returned HTTP 200), because `user_id` is saved when a task is created but never checked on update or delete.
 
 ## Maintainability
 

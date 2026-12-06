@@ -33,7 +33,7 @@ Josh Cramer, CSC 640, HW5
 
 - **Correctness:** assertions only check what someone wrote them to check
 - **Reliability:** bad input gets a clear error (400 for a missing title, 401 for a missing token), not a crash
-- **Security:** Sanctum tokens say who is calling (authentication); my tests expect a 401 for a missing or bad token on create, update and delete
+- **Security:** Sanctum tokens say who is calling (authentication); my tests expect a 401 for a missing or bad token on create, update and delete; but ownership is not checked (see Evidence)
 - **Maintainability:** React components with one job each; types catch mismatches
 - **Portability:** `run.sh` and Docker with `setup.sh` give one-command setup
 
@@ -128,6 +128,16 @@ Biggest effect: the test script. The same 52 assertions ran on all three version
 
 ---
 
+## Evidence: authentication is not authorization
+
+- Two-user test on my own machine: Alice creates a task, Bob sends `PUT` and `DELETE` with his own token
+- Both returned **HTTP 200**
+- `user_id` is saved on create but never compared on update or delete
+- All 52 tests pass because none checks ownership
+- Lesson: knowing who is calling is not the same as limiting what they can do
+
+---
+
 ## Evidence: HW3 compile time vs run time
 
 - Removed `completed: false`: `npm run build` failed with `TS2741` before the app ran
@@ -140,6 +150,7 @@ Biggest effect: the test script. The same 52 assertions ran on all three version
 ## Limitations
 
 - The suite did not catch the 401 bug; I found it with plain `curl`
+- No ownership check in my API, and no test for it
 - One machine, no load or performance testing
 - Small apps: lessons may not carry to large codebases
 - All three runs shared one script, so they share its blind spots

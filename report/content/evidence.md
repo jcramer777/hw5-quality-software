@@ -48,9 +48,16 @@ The two experiments show the difference between a compile-time error and a run-t
 
 **Limitation.** Both experiments are simple structural mistakes (a missing property and a wrong id), so they don't show whether types or messages like these can catch wrong logic, such as a todo being marked complete when it shouldn't be.
 
+## Authentication is not authorization
+
+While checking the Security section I wrote a two-user test ([ownership_test.sh](https://github.com/jcramer777/hw5-quality-software/blob/main/evidence/hw4/ownership_test.sh), output in [ownership_test_output.txt](https://github.com/jcramer777/hw5-quality-software/blob/main/evidence/hw4/ownership_test_output.txt)), run on my own machine. Alice registers, logs in and creates a task. Bob registers, logs in and sends `PUT` and `DELETE` for Alice's task with his own token. Both returned HTTP 200, and the task was changed and then deleted.
+
+The cause is in `TaskController.php`. `user_id` is saved when a task is created (line 95), but `update()` and `destroy()` only look the task up by id and never compare its owner with the logged-in user. Reading tasks needs no token at all. All 52 tests pass because none of them checks ownership. So the API has authentication (Sanctum identifies the caller) but not authorization (nothing limits what that caller may touch). I first wrote the opposite in a draft of this report and caught it only by reading the code and then testing it.
+
 ## Limitations
 
 - **The suite did not catch the 401 bug.** I first found it by capturing the API examples with plain `curl` (see the HW4 comparison), and I later reproduced it by hand. The suite couldn't have caught it, because its helper always sends the `Accept: application/json` header. A passing suite only shows the behaviors someone thought to test.
 - **Everything ran on one machine, with no load or performance testing.** All the runs were against `localhost`, so the 52/52 results say nothing about speed, many users at once, or other machines.
 - **The apps are small, so the lessons may not carry over.** Experiments on a small todo app are easy to trace, and in a large codebase one missing property or wrong id would be harder to find.
 - **All three runs used the same test script.** A gap in the script is a gap in all three results, so 52/52 on each doesn't mean the three are equivalent outside what the script checks.
+- **The API has no ownership check.** Any logged-in user can update or delete any task, and none of my 52 tests checks for it.
