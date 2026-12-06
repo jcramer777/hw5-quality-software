@@ -33,7 +33,7 @@ Josh Cramer, CSC 640, HW5
 
 - **Correctness:** assertions only check what someone wrote them to check
 - **Reliability:** bad input gets a clear error (400 for a missing title, 401 for a missing token), not a crash
-- **Security:** Sanctum tokens say who is calling (authentication); a `user_id` check limits what they can touch (authorization)
+- **Security:** Sanctum tokens say who is calling (authentication); my tests expect a 401 for a missing or bad token on create, update and delete
 - **Maintainability:** React components with one job each; types catch mismatches
 - **Portability:** `run.sh` and Docker with `setup.sh` give one-command setup
 
