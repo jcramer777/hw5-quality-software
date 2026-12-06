@@ -16,4 +16,4 @@ I used Claude (made by Anthropic) as a tutor and scaffolding tool for this repor
 
 I ran every command and every experiment myself in my own terminal, and the results on the Evidence page are what I observed. The explanations and answers on these pages are written from my own results and my own work on HW3 and HW4, and Claude corrected facts and put them into the page layout.
 
-The HW3 and HW4 projects that I use as evidence were also built with Claude's help. Each project's README describes that help.
+The HW3 and HW4 projects that I use as evidence were also built with Claude's help. The AI assistance for each project is described in its README: [HW3 README](https://github.com/jcramer777/hw5-quality-software/blob/main/evidence/hw3/README.md) and the Credits and AI assistance section of the [HW4 README](https://github.com/jcramer777/Josh-Cramer-Repo-CSC640/blob/main/README.md).
