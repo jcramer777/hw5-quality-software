@@ -160,10 +160,11 @@ Biggest effect: the test script. The same 52 assertions ran on all three version
 
 ## Takeaways for a new teammate
 
-1. A passing test only covers what someone thought to test, so test like a real client
-2. Plan first and build in slack
-3. Frameworks and types hide complexity, but hidden behavior can surprise you
-4. Automate setup and tests, and check what the automation does not cover
+1. Test like a real client. A passing test only covers what someone thought to test (52 tests passed with the 401 bug)
+2. Plan first and build in slack. The buffer absorbed the Thanksgiving slip
+3. Know what your tools hide. A framework default turned a bad token into a 500
+4. Authentication is not authorization. Any logged-in user could edit another user's task
+5. Automate setup. `run.sh` starts the API in one command, and Docker gives the same environment anywhere
 
 ---
 
